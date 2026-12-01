@@ -1,0 +1,12 @@
+# Build output
+/build/
+*.o
+*.obj
+*.exe
+
+# Local puzzle inputs
+/inputs/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
