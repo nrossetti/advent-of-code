@@ -4,8 +4,8 @@
 *.obj
 *.exe
 
-# Local puzzle inputs
-/inputs/
+# Local puzzle data
+/data/
 
 # Editor and OS files
 .DS_Store
