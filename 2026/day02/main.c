@@ -42,11 +42,46 @@ int navigate(char program[]){
     return distance;
 }
 
+int navigate_file(FILE *program){
+    int distance = 0;
+    int last_position = 0;
+    int ch;
+    while ((ch = fgetc(program)) != EOF) {
+
+        if(ch=='\n')
+            return distance;
+
+        int current_position = char_to_pos((char)ch);
+        
+        if (last_position == current_position){
+            distance += range;
+        } else {
+            distance += (current_position - last_position + range) % range;
+            last_position = current_position;
+        }
+    }
+    return distance;
+}
+
 int main(void)
 {
-    printf("program 0: %d\n", navigate(program_0));
+    //FILE *fptr = fopen("../../data/2026/day02_sample.txt", "r");
+    FILE *fptr = fopen("../../data/2026/day02_input.txt", "r");
+    
+    if (fptr == NULL) {
+        perror("Failed to open file");
+        return 1;
+    }
+    
+    int distance = navigate_file(fptr);
+
+    printf("Distance = %d\n", distance);
+
+    fclose(fptr);
+
+    /*printf("program 0: %d\n", navigate(program_0));
     printf("program 1: %d\n", navigate(program_1));
     printf("program 2: %d\n", navigate(program_2));
-    printf("program 3: %d\n", navigate(program_3));
+    printf("program 3: %d\n", navigate(program_3));*/
 }
 
